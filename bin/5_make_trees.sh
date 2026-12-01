@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Submit this script with: sbatch <this-filename>
-#SBATCH --time=18:15:00   # walltime # about 3hrs for ~300 seqs, 20+ hrs for 7000+
+#SBATCH --time=20:15:00   # walltime # about 3hrs for ~300 seqs, 20+ hrs for 7000+
 #SBATCH --ntasks=8   # number of processor cores (i.e. tasks)
 #SBATCH --nodes=1   # number of nodes
 #SBATCH --mem 150GB   # memory per node
@@ -23,15 +23,17 @@ module load mafft/7.505-gcc-13.2.0-nklkvtc
 
 echo "preprocessing"
 # cluster, to keep full fasta header, run easy-cluster workflow separately
-DIR="../diazoDB-comparison/tree-comparison"
+#DIR="../diazoDB-comparison/tree-comparison"
+DIR="../trees/nifD"
+CLUSTER="${DIR}/nifD"
 
 #cat ../results/final/fastas/final_nifH.fasta ../results/final/fastas/final_vnfH.fasta ../results/final/fastas/final_anfH.fasta > ../trees/nifH/nifH_anfH_vnfH.fasta
 #cat ../results/final/fastas/final_nifD*.fasta ../results/final/fastas/final_anfD*.fasta ../results/final/fastas/final_vnfD*.fasta > ../diazoDB-comparison/tree-comparison/nifD_anfD_vnfD.fasta
 #cat "${DIR}/nifD_clustered_0.8_allDB.fasta" ../diazoDB-comparison/Nfl/nflD.fasta ../trees/BchB.fasta  > "${DIR}/nifD_clustered_0.8_allDB_outgroup.fasta"
 
-DIR="../diazoDB-comparison/tree-comparison"
-GENE="D"
-CLUSTER="${DIR}/nifD_clustered_0.8_allDB_outgroup.fasta"
+#DIR="../diazoDB-comparison/tree-comparison"
+#GENE="D"
+#CLUSTER="${DIR}/nifD_clustered_0.8_allDB_outgroup.fasta"
 #DIR="../trees/nif${GENE}"
 #TREE_FILE="${DIR}/nif${GENE}_anf${GENE}_vnf${GENE}.fasta"
 #CLUSTER="${TREE_FILE%.*}_cluster.fasta"
@@ -52,6 +54,7 @@ CLUSTER="${DIR}/nifD_clustered_0.8_allDB_outgroup.fasta"
 # add outgroup
 #cat ../trees/BchL.fasta >> "$CLUSTER"
 #cat ../trees/CfbD.fasta ../trees/BchN.fasta ../trees/BchB.fasta >> "$CLUSTER"
+#cat ../trees/CfbD.fasta >> "${CLUSTER}.fasta"
 
 # find comparison database closest match to clusters
 
@@ -78,7 +81,8 @@ CLUSTER="${DIR}/nifD_clustered_0.8_allDB_outgroup.fasta"
 #} > ../HMM_seeds/nifDKENB.fasta
 
 # align nif sequences
-CLUSTER="${CLUSTER%.*}"
+#CLUSTER="${CLUSTER%.*}"
+CLUSTER="${DIR}/nifD-msa"
 #mafft --auto --thread 4 ../trees/nifK_noOut_04292025/clustered_nifK_noOut_rep_seq.fasta > ../trees/nifK_noOut_04292025/clustered_nifK_noOut_rep_seq.aln
 #mafft --auto --thread 4 ../trees/nifH_500nodes/nifH_500nodes_clustered_rep_seq.fasta > ../trees/nifH_500nodes/nifH_500nodes_clustered_rep_seq.aln
 #mafft --auto --thread 4 ../trees/nifH/nifH_vnfH_anfH_clustered.fasta > ../trees/nifH/nifH_vnfH_anfH_clustered.aln
@@ -89,6 +93,7 @@ CLUSTER="${CLUSTER%.*}"
 #trimal -in ../trees/nifH_500nodes/nifH_500nodes_clustered_rep_seq.aln -out ../trees/nifH_500nodes/nifH_500nodes_clustered_rep_seq.trim -sgc -gappyout -keepheader
 #trimal -in ../trees/nifH/nifH_vnfH_anfH_clustered.aln -out ../trees/nifH/nifH_vnfH_anfH_clustered.trim -sgc -gappyout -keepheader
 #trimal -in "${CLUSTER}.aln" -out "${CLUSTER}.trim" -sgc -gappyout -keepheader
+trimal -in "${CLUSTER}.aln" -out "${CLUSTER}.trim" -sgc -gappyout -keepheader
 
 echo "tree building"
 # build maximum likelihood tree

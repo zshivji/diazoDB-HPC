@@ -1,0 +1,229 @@
+IQ-TREE multicore version 2.1.4-beta COVID-edition for Linux 64-bit built Jun 24 2021
+Developed by Bui Quang Minh, James Barbetti, Nguyen Lam Tung,
+Olga Chernomor, Heiko Schmidt, Dominik Schrempf, Michael Woodhams.
+
+Host:    hpc-19-16.cm.cluster (AVX512, FMA3, 502 GB RAM)
+Command: iqtree -s ../trees/nifD_DiazoDB_Fig/nifD-msa.trim -pre ../trees/nifD_DiazoDB_Fig/nifD-msa -safe -m MFP -msub nuclear -T AUTO -ntmax 8 -B 1000 -alrt 1000
+Seed:    726603 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Mon Nov 30 15:53:10 2026
+Kernel:  Safe AVX+FMA - auto-detect threads (8 CPU cores detected)
+
+Reading alignment file ../trees/nifD_DiazoDB_Fig/nifD-msa.trim ... Fasta format detected
+Alignment most likely contains protein sequences
+Alignment has 25 sequences with 378 columns, 378 distinct patterns
+354 parsimony-informative, 22 singleton sites, 2 constant sites
+                      Gap/Ambiguity  Composition  p-value
+   1  RS_GCF_027922225.1      0.00%    passed     79.53%
+   2  NZ_BCTD01000006.1_75    0.00%    passed     96.66%
+   3  JQDQ01000073.1_15       0.00%    passed     33.26%
+   4  LVBK01000047.1_7        0.00%    passed     70.57%
+   5  WP_052570612.1          0.00%    passed     82.32%
+   6  CP011392.1_601          0.00%    passed     81.96%
+   7  RS_GCF_000016665.1      0.00%    passed     89.54%
+   8  NC_003552.1_1251        0.00%    passed     71.14%
+   9  RS_GCF_000007345.1      0.00%    passed     79.43%
+  10  MarD                    0.00%    passed     14.26%
+  11  WP_013067944.1          7.94%    failed      0.00%
+  12  NZ_CP048877.1_537       0.26%    passed     84.92%
+  13  JAHEPY010000058.1_10    0.00%    failed      0.09%
+  14  NZ_CP047242.1_5205      0.00%    passed     98.26%
+  15  RS_GCF_046543445.1      0.00%    passed      8.19%
+  16  RS_GCF_048213115.1      0.00%    passed     95.90%
+  17  RS_GCF_050235535.1      0.00%    passed     98.80%
+  18  RS_GCF_900114615.1      0.00%    passed     89.64%
+  19  RS_GCF_933509905.1      0.00%    passed     39.41%
+  20  RS_GCF_963665355.2      0.00%    passed     91.51%
+  21  RS_GCF_965283485.1      0.00%    passed     91.73%
+  22  RS_GCF_042610375.1      1.06%    passed     25.44%
+  23  RS_GCF_044344655.1      7.14%    failed      0.11%
+  24  RS_GCF_052116985.1     32.28%    passed     40.12%
+  25  RS_GCF_900105215.1     17.46%    passed     24.88%
+****  TOTAL                   2.65%  3 sequences failed composition chi2 test (p-value<5%; df=19)
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.003 seconds
+Measuring multi-threading efficiency up to 8 CPU cores
+Increase to 10 rounds for branch lengths
+32 trees examined
+Threads: 1 / Time: 8.056 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -18964
+Threads: 2 / Time: 4.321 sec / Speedup: 1.865 / Efficiency: 93% / LogL: -18964
+Threads: 3 / Time: 3.108 sec / Speedup: 2.592 / Efficiency: 86% / LogL: -18964
+Threads: 4 / Time: 2.400 sec / Speedup: 3.357 / Efficiency: 84% / LogL: -18964
+Threads: 5 / Time: 1.991 sec / Speedup: 4.046 / Efficiency: 81% / LogL: -18964
+Threads: 6 / Time: 1.810 sec / Speedup: 4.450 / Efficiency: 74% / LogL: -18964
+Threads: 7 / Time: 1.654 sec / Speedup: 4.871 / Efficiency: 70% / LogL: -18964
+Threads: 8 / Time: 1.563 sec / Speedup: 5.153 / Efficiency: 64% / LogL: -18964
+BEST NUMBER OF THREADS: 8
+
+Perform fast likelihood tree search using LG+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -16223.585
+Optimal log-likelihood: -16223.542
+Proportion of invariable sites: 0.000
+Gamma shape alpha: 2.667
+Parameters optimization took 1 rounds (0.017 sec)
+Time for fast ML tree search: 0.145 seconds
+
+NOTE: ModelFinder requires 16 MB RAM!
+ModelFinder will test up to 260 protein models (sample size: 378) ...
+ No. Model         -LnL         df  AIC          AICc         BIC
+  1  LG            16418.953    47  32931.905    32945.578    33116.845
+  2  LG+I          16414.917    48  32925.834    32940.132    33114.709
+  3  LG+G4         16223.490    48  32542.979    32557.277    32731.854
+  4  LG+I+G4       16223.524    49  32545.047    32559.986    32737.857
+  5  LG+R2         16243.409    49  32584.818    32599.757    32777.628
+  6  LG+R3         16216.010    51  32534.019    32550.289    32734.699
+  7  LG+R4         16214.384    53  32534.769    32552.435    32743.318
+ 16  LG+F+G4       16202.418    67  32538.835    32568.229    32802.473
+ 17  LG+F+I+G4     16202.441    68  32540.882    32571.251    32808.455
+ 19  LG+F+R3       16194.645    70  32529.289    32561.667    32804.732
+ 29  WAG+G4        16333.885    48  32763.769    32778.067    32952.644
+ 30  WAG+I+G4      16333.902    49  32765.803    32780.742    32958.613
+ 32  WAG+R3        16325.016    51  32752.032    32768.301    32952.711
+ 42  WAG+F+G4      16269.973    67  32673.946    32703.339    32937.583
+ 43  WAG+F+I+G4    16269.986    68  32675.972    32706.341    32943.545
+ 45  WAG+F+R3      16261.435    70  32662.869    32695.247    32938.312
+ 55  JTT+G4        16465.414    48  33026.827    33041.125    33215.702
+ 56  JTT+I+G4      16465.299    49  33028.599    33043.538    33221.409
+ 58  JTT+R3        16457.448    51  33016.896    33033.166    33217.576
+ 68  JTT+F+G4      16414.025    67  32962.050    32991.443    33225.687
+ 69  JTT+F+I+G4    16413.966    68  32963.933    32994.302    33231.505
+ 71  JTT+F+R3      16406.330    70  32952.660    32985.038    33228.102
+ 81  Q.pfam+G4     16249.994    48  32595.988    32610.286    32784.863
+ 82  Q.pfam+I+G4   16250.015    49  32598.030    32612.969    32790.839
+ 84  Q.pfam+R3     16241.560    51  32585.121    32601.391    32785.801
+ 94  Q.pfam+F+G4   16225.767    67  32585.534    32614.927    32849.172
+ 95  Q.pfam+F+I+G4 16225.790    68  32587.580    32617.949    32855.153
+ 97  Q.pfam+F+R3   16216.713    70  32573.426    32605.804    32848.869
+107  JTTDCMut+G4   16462.992    48  33021.983    33036.281    33210.858
+108  JTTDCMut+I+G4 16462.938    49  33023.876    33038.815    33216.686
+110  JTTDCMut+R3   16455.192    51  33012.384    33028.654    33213.064
+120  JTTDCMut+F+G4 16409.420    67  32952.841    32982.234    33216.479
+121  JTTDCMut+F+I+G4 16409.398    68  32954.797    32985.166    33222.370
+123  JTTDCMut+F+R3 16401.819    70  32943.638    32976.016    33219.081
+133  DCMut+G4      16652.701    48  33401.402    33415.700    33590.277
+134  DCMut+I+G4    16652.669    49  33403.338    33418.277    33596.148
+136  DCMut+R3      16646.736    51  33395.472    33411.742    33596.151
+146  DCMut+F+G4    16520.814    67  33175.628    33205.021    33439.266
+147  DCMut+F+I+G4  16520.826    68  33177.651    33208.020    33445.224
+149  DCMut+F+R3    16515.503    70  33171.007    33203.385    33446.450
+159  VT+G4         16372.093    48  32840.186    32854.484    33029.061
+160  VT+I+G4       16372.038    49  32842.075    32857.015    33034.885
+162  VT+R3         16361.070    51  32824.140    32840.410    33024.820
+172  VT+F+G4       16323.383    67  32780.766    32810.159    33044.404
+173  VT+F+I+G4     16323.374    68  32782.748    32813.117    33050.321
+175  VT+F+R3       16312.975    70  32765.950    32798.328    33041.393
+185  PMB+G4        16388.584    48  32873.169    32887.466    33062.043
+186  PMB+I+G4      16388.587    49  32875.174    32890.113    33067.983
+188  PMB+R3        16380.326    51  32862.652    32878.922    33063.332
+198  PMB+F+G4      16347.533    67  32829.066    32858.460    33092.704
+199  PMB+F+I+G4    16347.546    68  32831.092    32861.461    33098.665
+201  PMB+F+R3      16338.720    70  32817.439    32849.817    33092.882
+211  Blosum62+G4   16371.346    48  32838.691    32852.989    33027.566
+212  Blosum62+I+G4 16371.341    49  32840.682    32855.621    33033.492
+214  Blosum62+R3   16363.488    51  32828.976    32845.246    33029.655
+224  Blosum62+F+G4 16345.512    67  32825.023    32854.417    33088.661
+225  Blosum62+F+I+G4 16345.513    68  32827.026    32857.395    33094.599
+227  Blosum62+F+R3 16336.994    70  32813.988    32846.366    33089.431
+237  Dayhoff+G4    16651.957    48  33399.915    33414.213    33588.790
+238  Dayhoff+I+G4  16651.929    49  33401.857    33416.796    33594.667
+240  Dayhoff+R3    16645.981    51  33393.962    33410.232    33594.642
+250  Dayhoff+F+G4  16520.047    67  33174.094    33203.488    33437.732
+251  Dayhoff+F+I+G4 16520.060    68  33176.120    33206.489    33443.693
+253  Dayhoff+F+R3  16514.717    70  33169.434    33201.812    33444.877
+Akaike Information Criterion:           LG+F+R3
+Corrected Akaike Information Criterion: LG+R3
+Bayesian Information Criterion:         LG+G4
+Best-fit model: LG+G4 chosen according to BIC
+
+All model information printed to ../trees/nifD_DiazoDB_Fig/nifD-msa.model.gz
+CPU time for ModelFinder: 115.375 seconds (0h:1m:55s)
+Wall-clock time for ModelFinder: 29.349 seconds (0h:0m:29s)
+Generating 1000 samples for ultrafast bootstrap (seed: 726603)...
+
+NOTE: 7 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -16223.490
+Optimal log-likelihood: -16223.489
+Gamma shape alpha: 2.663
+Parameters optimization took 1 rounds (0.014 sec)
+Computing ML distances based on estimated model parameters...
+Computing ML distances took 0.008753 sec (of wall-clock time) 0.062981 sec(of CPU time)
+Computing RapidNJ tree took 0.120022 sec (of wall-clock time) 0.132404 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -16246.989
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.413 second
+Computing log-likelihood of 98 initial trees ... 0.557 seconds
+Current best score: -16223.489
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -16223.489
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -16217.934
+Iteration 10 / LogL: -16218.106 / Time: 0h:0m:2s
+Iteration 20 / LogL: -16220.207 / Time: 0h:0m:2s
+Finish initializing candidate tree set (7)
+Current best tree score: -16217.934 / CPU time: 2.651
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -16220.636 / Time: 0h:0m:3s (0h:0m:9s left)
+Iteration 40 / LogL: -16221.157 / Time: 0h:0m:5s (0h:0m:8s left)
+Iteration 50 / LogL: -16219.465 / Time: 0h:0m:6s (0h:0m:6s left)
+Log-likelihood cutoff on original alignment: -16254.692
+Iteration 60 / LogL: -16218.606 / Time: 0h:0m:7s (0h:0m:5s left)
+Iteration 70 / LogL: -16218.935 / Time: 0h:0m:8s (0h:0m:3s left)
+Iteration 80 / LogL: -16217.954 / Time: 0h:0m:9s (0h:0m:2s left)
+Iteration 90 / LogL: -16217.968 / Time: 0h:0m:10s (0h:0m:1s left)
+Iteration 100 / LogL: -16219.510 / Time: 0h:0m:11s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -16255.339
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 1.000
+TREE SEARCH COMPLETED AFTER 103 ITERATIONS / Time: 0h:0m:11s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -16217.934
+Optimal log-likelihood: -16217.933
+Gamma shape alpha: 2.643
+Parameters optimization took 1 rounds (0.013 sec)
+BEST SCORE FOUND : -16217.933
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+0.044 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file ../trees/nifD_DiazoDB_Fig/nifD-msa.splits.nex
+Total tree length: 20.676
+
+Total number of iterations: 103
+CPU time used for tree search: 87.936 sec (0h:1m:27s)
+Wall-clock time used for tree search: 11.476 sec (0h:0m:11s)
+Total CPU time used: 89.444 sec (0h:1m:29s)
+Total wall-clock time used: 11.830 sec (0h:0m:11s)
+
+Computing bootstrap consensus tree...
+Reading input file ../trees/nifD_DiazoDB_Fig/nifD-msa.splits.nex...
+25 taxa and 122 splits.
+Consensus tree written to ../trees/nifD_DiazoDB_Fig/nifD-msa.contree
+Reading input trees file ../trees/nifD_DiazoDB_Fig/nifD-msa.contree
+Log-likelihood of consensus tree: -16217.933
+
+Analysis results written to: 
+  IQ-TREE report:                ../trees/nifD_DiazoDB_Fig/nifD-msa.iqtree
+  Maximum-likelihood tree:       ../trees/nifD_DiazoDB_Fig/nifD-msa.treefile
+  Likelihood distances:          ../trees/nifD_DiazoDB_Fig/nifD-msa.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          ../trees/nifD_DiazoDB_Fig/nifD-msa.splits.nex
+  Consensus tree:                ../trees/nifD_DiazoDB_Fig/nifD-msa.contree
+  Screen log file:               ../trees/nifD_DiazoDB_Fig/nifD-msa.log
+
+Date and Time: Mon Nov 30 15:53:52 2026

@@ -224,28 +224,27 @@ def get_group():
     nif = pd.read_csv('../results/final/nif_final.csv')
 
     # start with assigning nifH clusters
-    gene = 'H'
+    gene = 'D'
 
     # get clustered datapoints
-    tree_clusters = pd.read_csv(f'../trees/nif{gene}/nif{gene}_anf{gene}_vnf{gene}_clustered.fasta.tsv', 
+    tree_clusters = pd.read_csv(f'../diazoDB-comparison/tree-comparison/DiazoDB-only-tree/nifD_anfD_vnfD_clustered.fasta.tsv', 
                                 sep = '\t', 
                                 header = None,
                                 names = ['rep', 'acc']) 
 
     # assign group 
-    for group in ['1', '2', '3', '4a', '4c', '3anfvnf']:
+    for group in ['1', '2', '3', '4', '3anf', '3vnf']:
         lines = []
         hits = []
         # for each group, find all matching hits in nif_final.csv
         with open(f'nif_groups/nif{gene}_group{group}.txt','r') as f:
             lines = f.read().splitlines()
             for line in lines:
-                hit = '_'.join(line.split('|')[-1].strip().replace("'", "").split(' '))
+                hit = '_'.join(line.split(' '))
                 hits.append(hit) # reformat "hits" to match nif index
                 hits.extend(tree_clusters.loc[tree_clusters['rep'] == hit, 'acc'].to_list()) # add clustered hits to list of hits to update
-                if group == '3anfvnf':
-                    hits.extend(nif.loc[nif['Gene'].isin(['anfH', 'vnfH']), 'protein'].to_list()) # add anfH/vnfH to group 3anfvnf
-        
+                # if group == '3anfvnf':
+                #     hits.extend(nif.loc[nif['Gene'].isin(['anfH', 'vnfH']), 'protein'].to_list()) # add anfH/vnfH to group 3anfvnf
         # Apply the nifH/anfH/vnfH group to every gene in each matched cluster
         cluster_cols = ['GenomeID', 'contig', 'cluster', 'operon']
 

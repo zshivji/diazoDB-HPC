@@ -151,7 +151,7 @@ mkdir -p "$OPERON_INPUT_DIR" "$OPERON_ANNOT_DIR"
 if [[ -s "$OPERON_CLUSTERS" && -s "$OPERON_NIF_FINAL" ]]; then
   (
     cd "$SCRIPT_DIR"
-    conda run -p "$DIAZODB_CONDA_ENV" python diazoDB-metadata.py \
+    conda run -p "$DIAZODB_CONDA_ENV" python metadata.py \
       --prepare \
       --proteins_dir "$(dirname "$QUERY_FASTA")" \
       --clusters_file "$OPERON_CLUSTERS" \
@@ -182,7 +182,7 @@ if [[ -s "$OPERON_CLUSTERS" && -s "$OPERON_NIF_FINAL" ]]; then
 
     (
       cd "$SCRIPT_DIR"
-      conda run -p "$DIAZODB_CONDA_ENV" python diazoDB-metadata.py \
+      conda run -p "$DIAZODB_CONDA_ENV" python metadata.py \
         --data \
         --clusters_file "$OPERON_CLUSTERS" \
         --nif_final_file "$OPERON_NIF_FINAL" \
