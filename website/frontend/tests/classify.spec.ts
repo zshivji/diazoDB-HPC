@@ -19,6 +19,7 @@ test("Classify page is accessible and shows correct title", async ({
 }) => {
   await page.goto("/classify")
 
+  await expect(page).toHaveTitle("DiazoDB - Upload")
   await expect(
     page.getByRole("heading", { name: "Nitrogenase Annotation and Classification" }),
   ).toBeVisible()

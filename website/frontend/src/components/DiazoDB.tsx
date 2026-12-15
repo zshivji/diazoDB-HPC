@@ -1446,6 +1446,8 @@ type View = "upload" | "waiting" | "results" | "failure"
 
 export default function DiazoDB() {
   useEffect(() => {
+    document.title = "DiazoDB - Upload"
+
     const measurementId = "G-89SKEBYC49"
     const scriptId = "google-gtag"
     const dataLayerWindow = window as Window & {
