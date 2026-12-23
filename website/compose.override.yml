@@ -1,17 +1,18 @@
+# Local development only. Production explicitly selects its two Compose files.
+# All host bindings use localhost, including the development proxy and dashboard.
 services:
 
-  # Local services are available on their ports, but also available on:
-  # http://api.localhost.tiangolo.com: backend
-  # http://dashboard.localhost.tiangolo.com: frontend
-  # etc. To enable it, update .env, set:
+  # Direct access: http://localhost:5173 (frontend), http://localhost:8000 (API).
+  # The development proxy listens at http://localhost:8088.
+  # For local domain-based routing, update .env, set:
   # DOMAIN=localhost.tiangolo.com
   proxy:
     image: traefik:3.6
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     ports:
-      - "80:80"
-      - "8090:8080"
+      - "127.0.0.1:8088:80"
+      - "127.0.0.1:8090:8080"
     # Duplicate the command from compose.yml to add --api.insecure=true
     command:
       # Enable Docker in Traefik, so that it reads labels from Docker services
@@ -51,12 +52,12 @@ services:
   adminer:
     restart: "no"
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
 
   backend:
     restart: "no"
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -93,18 +94,18 @@ services:
   mailcatcher:
     image: schickling/mailcatcher
     ports:
-      - "1080:1080"
-      - "1025:1025"
+      - "127.0.0.1:1080:1080"
+      - "127.0.0.1:1025:1025"
 
   frontend:
     restart: "no"
     ports:
-      - "5173:80"
+      - "127.0.0.1:5173:80"
     build:
       context: .
       dockerfile: frontend/Dockerfile
       args:
-        - VITE_API_URL=http://131.215.65.63:8000
+        - VITE_API_URL=http://localhost:8000
         - NODE_ENV=development
 
   playwright:
@@ -129,7 +130,7 @@ services:
       - ./frontend/blob-report:/app/frontend/blob-report
       - ./frontend/test-results:/app/frontend/test-results
     ports:
-      - 9323:9323
+      - "127.0.0.1:9323:9323"
 
 networks:
   traefik-public:
